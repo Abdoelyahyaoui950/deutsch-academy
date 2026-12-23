@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Lerne Deutsch Schritt für Schritt – mit Erklärungen auf Arabisch.">
+  <title>Deutsch Academy — Dein Weg zu Deutsch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="levels.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Hauptnavigation">
+      <a class="brand" href="#start" aria-label="Deutsch Academy Startseite"><span class="brand-mark">d<span>.</span></span><span class="brand-name">deutsch<span>academy</span></span></a>
+      <div class="sidebar-label">LERNEN</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#start"><span class="nav-icon">⌂</span> Übersicht</a>
+        <a class="nav-link" href="#levels"><span class="nav-icon">▦</span> Lernpfad</a>
+        <a class="nav-link" href="#lesson"><span class="nav-icon">▤</span> Lektionen</a>
+        <a class="nav-link" href="#vocabulary" data-open-tab="vocabulary"><span class="nav-icon">◇</span> Wortschatz</a>
+        <a class="nav-link" href="#word-game" data-open-section="word-game"><span class="nav-icon">⌗</span> Wortspiel</a>
+        <a class="nav-link" href="#contact"><span class="nav-icon">✉</span> Kontakt</a>
+      </nav>
+      <div class="sidebar-label progress-label">DEIN FORTSCHRITT</div>
+      <div class="sidebar-progress">
+        <div class="progress-copy"><span id="sidebar-level-label">A1 Anfänger</span><strong id="sidebar-progress-label">0%</strong></div>
+        <div class="progress-track"><span id="sidebar-progress-bar"></span></div>
+        <p>Jeder kleine Schritt zählt. Weiter so!</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="arabic-note" lang="ar" dir="rtl"><span class="note-spark">✳</span><strong>Deutsch, Schritt für Schritt</strong><span>تعلم الألمانية بطريقة سهلة</span></div>
+        <button class="reset-button" id="reset-progress" type="button">↺ <span>Fortschritt zurücksetzen</span></button>
+      </div>
+    </aside>
+    <main id="start" class="main-content">
+      <header class="topbar">
+        <a class="mobile-brand" href="#start" aria-label="Deutsch Academy">d<span>.</span></a>
+        <div class="breadcrumb"><span>Mein Lernbereich</span><span class="crumb-dot">/</span><strong>Übersicht</strong></div>
+        <div class="topbar-actions"><div class="streak-pill" title="Deine Lerntage in Folge"><span>✦</span><strong id="streak-count">0</strong><span class="streak-word">Tage dabei</span></div><button class="mobile-reset" id="mobile-reset-progress" type="button" aria-label="Fortschritt zurücksetzen" title="Fortschritt zurücksetzen">↺</button><div class="avatar" aria-label="Dein Profil">Y</div></div>
+      </header>
+      <div class="content-wrap">
+        <section class="welcome-row">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> WILLKOMMEN BEI DEUTSCH ACADEMY</p><h1>Schön, dass du da bist<span class="heading-dot">.</span></h1><p class="welcome-subtitle">Ein bisschen Deutsch, jeden Tag. Du schaffst das! <span class="arabic-inline" lang="ar" dir="rtl">هيا، يمكنك النجاح!</span></p></div>
+          <button class="button button-dark continue-button" type="button" data-scroll-to="lesson">Weiterlernen <span>↗</span></button>
+        </section>
+        <section class="hero-card" aria-labelledby="hero-title">
+          <div class="hero-content"><div class="hero-tag"><span></span> DEIN LERNPFAD</div><h2 id="hero-title">Dein nächstes Kapitel<br>beginnt mit <em>Hallo.</em></h2><p>Lerne Deutsch in deinem Tempo – mit klaren Erklärungen auf Arabisch.</p><div class="hero-actions"><a class="button button-light" id="hero-level-link" href="#lesson" data-scroll-to="lesson"><span id="hero-level-label">A1 Lektion starten</span> <span>→</span></a><button class="button button-light" type="button" data-open-section="word-game"><span>Wortspiel</span> <span>↗</span></button></div><div class="hero-meta">◷ &nbsp;10 Minuten heute reichen</div></div>
+          <div class="hero-visual" aria-hidden="true"><div class="sun-disc"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-sticker sticker-top">Guten Tag! <span>✳</span></div><div class="hero-illustration"><div class="book-back"></div><div class="book-page"><span class="book-d"></span><span class="book-lines"></span><span class="book-lines short"></span><span class="book-lines"></span></div><div class="book-cover"><span>DE</span><span class="cover-rule"></span><span class="cover-small">SPRACHE<br>VERBINDET</span><span class="cover-flower">✳</span></div><div class="plant"><i></i><i></i><i></i><b></b></div></div><div class="hero-sticker sticker-bottom"><span>أهلاً وسهلاً</span> Willkommen!</div><span class="visual-star star-a">✳</span><span class="visual-star star-b">✳</span></div>
+        </section>
+        <section class="stats-grid" aria-label="Dein Lernfortschritt">
+          <article class="stat-card"><div class="stat-icon icon-lilac">◷</div><div class="stat-title">Lernzeit gesamt</div><div class="stat-value"><span id="minutes-count">0</span><small> Min.</small></div><div class="stat-foot"><span class="stat-dot lilac-dot"></span> Bleib in deinem Rhythmus</div></article>
+          <article class="stat-card"><div class="stat-icon icon-peach">✳</div><div class="stat-title">Wörter gelernt</div><div class="stat-value"><span id="words-count">0</span><small> / <span data-word-count></span></small></div><div class="stat-foot"><span class="stat-dot peach-dot"></span> Wort für Wort zum Ziel</div></article>
+          <article class="stat-card"><div class="stat-icon icon-green">✓</div><div class="stat-title">Lektionen geschafft</div><div class="stat-value"><span id="lessons-count">0</span><small> / 3</small></div><div class="stat-foot"><span class="stat-dot green-dot"></span> Du machst Fortschritte</div></article>
+          <article class="stat-card overall-card"><div class="stat-title" id="overall-title">A1 Gesamtfortschritt</div><div class="overall-row"><div class="stat-value"><span id="overall-percent">0</span><small>%</small></div><span class="progress-ring" id="progress-ring"><span>🌱</span></span></div><div class="progress-track overall-track"><span id="overall-bar"></span></div><div class="stat-foot">Dein Weg hat gerade erst begonnen</div></article>
+        </section>
+        <section class="levels-section" id="levels">
+          <div class="section-heading"><div><p class="eyebrow">DEIN WEG ZU DEUTSCH</p><h2>Wähle dein Level</h2></div><span class="section-aside">Vier Level. Ein Ziel: <strong>Du sprichst Deutsch.</strong></span></div>
+          <div class="levels-grid">
+            <button class="level-card selected" type="button" data-level="A1"><span class="level-number">01 <span data-level-status>• AKTIV</span></span><span class="level-title">Anfänger</span><span class="level-arabic" lang="ar" dir="rtl">مبتدئ — بداية رحلتك</span><span class="level-desc">Deine ersten Wörter und Sätze.</span><span class="level-bottom"><span><span data-level-lesson-count>12</span> Lektionen</span><span class="level-arrow">↗</span></span></button>
+            <button class="level-card" type="button" data-level="A2"><span class="level-number">02 <span data-level-status>• VERFÜGBAR</span></span><span class="level-title">Grundlagen</span><span class="level-arabic" lang="ar" dir="rtl">أساسي — لنواصل التقدم</span><span class="level-desc">Sprich über deinen Alltag.</span><span class="level-bottom"><span><span data-level-lesson-count>12</span> Lektionen</span><span class="level-arrow">↗</span></span></button>
+            <button class="level-card upcoming" type="button" data-level="B1"><span class="level-number">03 <span>• BALD</span></span><span class="level-title">Mittelstufe</span><span class="level-arabic" lang="ar" dir="rtl">متوسط — تحدث بثقة</span><span class="level-desc">Drück dich selbstständig aus.</span><span class="level-bottom"><span>16 Lektionen</span><span class="level-arrow">↗</span></span></button>
+            <button class="level-card upcoming" type="button" data-level="B2"><span class="level-number">04 <span>• BALD</span></span><span class="level-title">Fortgeschritten</span><span class="level-arabic" lang="ar" dir="rtl">متقدم — طلاقة وثقة</span><span class="level-desc">Sprich klar und nuanciert.</span><span class="level-bottom"><span>16 Lektionen</span><span class="level-arrow">↗</span></span></button>
+          </div>
+        </section>
+        <section class="lesson-section" id="lesson">
+          <div class="section-heading lesson-heading"><div><p class="eyebrow" id="lesson-eyebrow">LOS GEHT'S · A1</p><h2 id="lesson-title">Deine erste Lektion</h2></div><span class="lesson-count"><span class="lesson-status-dot"></span> Lektion 01 <span>von <span id="lesson-count">12</span></span></span></div>
+          <div class="lesson-shell">
+            <div class="lesson-tabs" role="tablist" aria-label="Lektionsbereiche">
+              <button class="lesson-tab active" id="tab-vocabulary" role="tab" aria-selected="true" aria-controls="panel-vocabulary" data-tab="vocabulary"><span>01</span> Wortschatz</button>
+              <button class="lesson-tab" id="tab-grammar" role="tab" aria-selected="false" aria-controls="panel-grammar" data-tab="grammar"><span>02</span> Grammatik</button>
+              <button class="lesson-tab" id="tab-reading" role="tab" aria-selected="false" aria-controls="panel-reading" data-tab="reading"><span>03</span> Lesen</button>
+              <button class="lesson-tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz"><span>04</span> Quiz</button>
+              <button class="lesson-tab" id="tab-practice" role="tab" aria-selected="false" aria-controls="panel-practice" data-tab="practice"><span>05</span> Üben</button>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-panel active" id="panel-vocabulary" role="tabpanel" aria-labelledby="tab-vocabulary" data-panel="vocabulary"><div class="panel-intro"><div><p class="eyebrow">WORTSCHATZ · <span data-word-count></span> WÖRTER</p><h3>Wortschatz nach Themen</h3></div><p class="arabic-explanation" lang="ar" dir="rtl">اختر موضوعًا لعرض مفرداته، واستمع إلى النطق ثم كرّر الكلمات بصوتك.</p></div><div class="vocab-filters" id="vocab-filters" role="group" aria-label="Wortschatz nach Kategorie filtern"></div><div class="vocab-grid" id="vocab-grid"></div><div class="panel-footer"><span><span class="green-check">✓</span> Tippe auf den Lautsprecher, um die Aussprache zu hören.</span><span class="progress-foot"><strong id="vocab-progress-text">0</strong> / <span data-word-count></span> gelernt</span></div></div>
+              <div class="lesson-panel" id="panel-grammar" role="tabpanel" aria-labelledby="tab-grammar" data-panel="grammar" hidden>
+                <div class="grammar-topic-list" id="grammar-topic-list" role="tablist" aria-label="A1-Grammatikthemen"></div>
+                <article class="grammar-topic-content" id="grammar-topic-content" role="tabpanel"></article>
+                <div class="panel-footer"><span>Einfach anfangen – Fehler gehören dazu.</span><button class="text-action" type="button" data-go-tab="reading">Weiter zum Lesen →</button></div>
+              </div>
+              <div class="lesson-panel" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading" data-panel="reading" hidden>
+                <div class="panel-intro"><div><p class="eyebrow" id="reading-eyebrow">LESEN · KURZER DIALOG</p><h3 id="reading-title">Im Sprachkurs</h3></div><p class="arabic-explanation" id="reading-description" lang="ar" dir="rtl">اقرأ الحوار بتمهّل، ثم أجب عن السؤال لإكمال التمرين.</p></div>
+                <div id="reading-content"></div>
+                <div class="panel-footer"><span>Du hast den Text gelesen? Sehr gut!</span><span class="progress-foot"><span id="reading-status">Noch offen</span></span></div>
+              </div>
+              <div class="lesson-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" data-panel="quiz" hidden>
+                <div class="panel-intro"><div><p class="eyebrow quiz-intro-title">WIEDERHOLUNG · 5 FRAGEN</p><h3>Wie viel hast du gelernt?</h3></div><p class="arabic-explanation" lang="ar" dir="rtl">أجب عن الأسئلة، وستعرف نتيجتك مباشرة.</p></div>
+                <form id="quiz-form" class="quiz-form"></form>
+                <div class="panel-footer"><span>Du kannst das Quiz jederzeit wiederholen.</span><span class="progress-foot" id="best-quiz-score">Dein Bestes zählt</span></div>
+              </div>
+              <div class="lesson-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" data-panel="practice" hidden>
+                <div class="panel-intro"><div><p class="eyebrow">WORTSCHATZ · ÜBUNG</p><h3>Wörter wiederholen</h3></div><p class="arabic-explanation" lang="ar" dir="rtl">اختر فئةً لبدء التدرّب على المفردات. تتكوّن الجولة من عشرة أسئلة كحدّ أقصى.</p></div>
+                <div class="practice-controls">
+                  <label for="practice-category">Kategorie</label>
+                  <select id="practice-category"></select>
+                  <button class="button button-dark" id="practice-start" type="button">Runde starten <span>→</span></button>
+                </div>
+                <div id="practice-round" hidden>
+                  <div class="practice-progress">Frage <strong id="practice-current">1</strong> von <strong id="practice-total">10</strong></div>
+                  <div class="practice-word-row"><h3 id="practice-word"></h3><button class="audio-button practice-audio" id="practice-audio" type="button" data-speak="" aria-label="Wort anhören">🔊</button></div>
+                  <fieldset class="quiz-question practice-question">
+                    <legend lang="ar" dir="rtl">اختر الترجمة الصحيحة:</legend>
+                    <div class="practice-choices" id="practice-choices"></div>
+                  </fieldset>
+                  <p class="practice-feedback" id="practice-feedback" aria-live="polite"></p>
+                  <button class="button button-dark practice-next" id="practice-next" type="button" hidden>Weiter <span>→</span></button>
+                </div>
+                <div class="practice-results" id="practice-results" hidden>
+                  <p class="practice-score" id="practice-score" lang="ar" dir="rtl" aria-live="polite"></p>
+                  <button class="button button-dark" id="practice-again" type="button">Noch einmal üben <span>↻</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="word-game-section" id="word-game" aria-labelledby="word-game-heading" hidden>
+          <div class="section-heading"><div><p class="eyebrow">SPIELERISCH LERNEN</p><h2 id="word-game-heading">Wortspiel</h2></div><span class="section-aside" lang="ar" dir="rtl">خمّن الكلمة الألمانية</span></div>
+          <div class="word-game-card" lang="ar" dir="rtl">
+            <h3 class="word-game-title">خمّن الكلمة الألمانية</h3>
+            <p class="word-game-instructions">5 حروف، 6 محاولات. 🟢 في مكانه · 🟠 في مكان آخر · ⚪ غير موجود</p>
+            <div class="word-game__grid" id="word-game-grid" role="grid" aria-label="شبكة تخمين الكلمة"></div>
+            <div class="word-game__message" id="word-game-message" aria-live="polite"></div>
+            <div class="word-game__keyboard" id="word-game-keyboard" aria-label="لوحة المفاتيح داخل اللعبة"></div>
+            <button class="button button-dark word-game-new" id="word-game-new" type="button">كلمة جديدة</button>
+          </div>
+        </section>
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+          <div class="section-heading contact-heading"><div><p class="eyebrow">KONTAKT</p><h2 id="contact-title">Kontakt</h2></div><span class="section-aside" lang="ar" dir="rtl">تواصل معي</span></div>
+          <div class="contact-grid">
+            <div class="contact-card"><span class="contact-label">Name</span><strong>ELYAHYAOUI</strong></div>
+            <div class="contact-card"><span class="contact-label">E-Mail</span><a href="mailto:ABDOELYAHYAOUI950@GMAIL.COM">ABDOELYAHYAOUI950@GMAIL.COM</a></div>
+            <div class="contact-card"><span class="contact-label">Instagram</span><a href="https://www.instagram.com/elyahyaoui.95/" target="_blank" rel="noopener noreferrer">@elyahyaoui.95</a></div>
+          </div>
+        </section>
+        <footer class="page-footer"><span>Mit ♥ und viel Geduld gemacht.</span><span>Deutsch Academy <span class="footer-dot">·</span> Lernen verbindet.</span></footer>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

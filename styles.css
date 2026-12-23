@@ -405,3 +405,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: var(
 .word-game__key { color: var(--purple-dark); background: var(--purple-soft); border-color: var(--purple-line); }
 .word-game__key:hover { background: var(--purple-line); }
 .main-content[data-view="vocabulary"] .lesson-tab:not([data-tab="vocabulary"]) { display: none; }
+
+/* Keep hidden sections hidden even when they use flex or grid */
+[hidden] { display: none !important; }

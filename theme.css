@@ -1,0 +1,32 @@
+:root{color-scheme:dark;
+--paper:#070c16;--surface:#111a2a;--surface-soft:#17233a;--ink:#eef3ff;--line:#22304a;--text-strong:#e3eaf8;--text-muted:#9fadc4;--muted:#9fadc4;
+--green-dark:#9cc2ff;--green:#5c9dff;--green-soft:#152742;--green-line:#2b4772;
+--orange:#2f6fe0;--orange-dark:#2458b8;--orange-soft:#2b2019;--orange-line:#5c4030;
+--gold:#ffcc70;--gold-soft:#2b2415;--blue-dark:#a9d4ff;--blue:#66b3f0;--blue-soft:#12293d;--blue-line:#28506f;
+--purple-dark:#d4c2ff;--purple:#ad8cf0;--purple-soft:#211b39;--purple-line:#45376b;--purple-mid:#ad8cf0;
+--red-dark:#ffb3ab;--red:#ff7d72;--red-soft:#33191b;--red-line:#6b3432}
+body{background:var(--paper)}
+.hero-card{background:linear-gradient(160deg,#1c2b47,#0f1a2e);color:#eef3ff;border-radius:28px}
+.lesson-shell,.stat-card,.level-card,.contact-card,.word-game-card{background:var(--surface);border-radius:24px}
+.button{border-radius:999px}
+.toast{color:#070c16}
+.nav-link{border-radius:999px}
+.nav-link.active{background:#5c9dff;color:#06101f}
+
+.lesson-tabs{justify-content:space-around;align-items:flex-start;padding:22px 8px 14px;position:relative}
+.lesson-tabs:before{content:"";position:absolute;left:10%;right:10%;top:50px;border-top:4px dotted #5c9dff88}
+.lesson-tab{flex-direction:column;gap:8px;z-index:1;padding:0 4px}
+.lesson-tab>span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;font-size:17px;font-weight:800;box-shadow:0 5px 0 #0006;transition:transform .15s}
+.lesson-tab:nth-child(1){--c:#d9785f}.lesson-tab:nth-child(2){--c:#139fc0}.lesson-tab:nth-child(3){--c:#3b7ff0}.lesson-tab:nth-child(4){--c:#3f9b58}.lesson-tab:nth-child(5){--c:#8b63d9}
+.lesson-tab.active>span{color:#fff;outline:3px solid #fff;outline-offset:3px}
+.lesson-tab:after{display:none}
+.lesson-tab:active>span{transform:translateY(5px);box-shadow:none}
+
+.fx-jump>span:first-child,.fx-jump .level-number{animation:jump .55s ease}
+.fx-jump{animation:press .35s ease}
+@keyframes jump{35%{transform:translateY(-14px) rotate(-10deg) scale(1.12)}70%{transform:translateY(2px) rotate(6deg)}}
+@keyframes press{40%{scale:.95}}
+.mascot{position:fixed;left:0;top:0;z-index:20;font-size:34px;pointer-events:none;animation:pop .9s ease forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.3)}35%{opacity:1;transform:translateY(-28px) scale(1.2) rotate(-12deg)}70%{opacity:1;transform:translateY(-22px) rotate(10deg)}100%{opacity:0;transform:translateY(-40px)}}
+@media(max-width:600px){.lesson-tab>span{width:44px;height:44px}.lesson-tabs:before{top:44px}}
+@media(prefers-reduced-motion:reduce){.fx-jump,.fx-jump *,.mascot{animation:none!important}.mascot{display:none}}

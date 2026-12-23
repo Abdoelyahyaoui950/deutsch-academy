@@ -408,3 +408,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: var(
 
 /* Keep hidden sections hidden even when they use flex or grid */
 [hidden] { display: none !important; }
+
+/* Word game colors must match the legend: green, orange, gray */
+#word-game .word-game__cell--g, #word-game .word-game__key--correct { color: #fff; background: #2e7d32; border-color: #2e7d32; }
+#word-game .word-game__cell--y, #word-game .word-game__key--present { color: #fff; background: #c65d00; border-color: #c65d00; }
+#word-game .word-game__cell--n, #word-game .word-game__key--absent { color: #fff; background: #6b7280; border-color: #6b7280; }
